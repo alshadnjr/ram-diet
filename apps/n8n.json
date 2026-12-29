@@ -1,0 +1,14 @@
+{
+  "title": "n8n",
+  "what": "3,000 requests, 20 at a time",
+  "from": "2g",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:5678",
+    "-e",
+    "N8N_LISTEN_ADDRESS=0.0.0.0",
+    "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4"
+  ],
+  "ready": "curl -fsS \"http://127.0.0.1:18080/healthz/readiness\"",
+  "test": "node \"$RAM_DIET/apps/load.js\" \"http://127.0.0.1:18080/rest/settings\" 3000 20 '\"data\"'"
+}

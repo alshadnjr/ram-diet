@@ -1,0 +1,12 @@
+{
+  "title": "Memcached",
+  "what": "60,000 values stored and read back",
+  "from": "512m",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:11211",
+    "memcached:1.6.47-alpine@sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32"
+  ],
+  "ready": "docker run --rm --network container:$CONTAINER redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe nc -z 127.0.0.1 11211",
+  "test": "node \"$RAM_DIET/apps/memcached.js\""
+}

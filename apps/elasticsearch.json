@@ -1,0 +1,16 @@
+{
+  "title": "Elasticsearch",
+  "what": "20,000 documents stored, 600 searches",
+  "from": "4g",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:9200",
+    "-e",
+    "discovery.type=single-node",
+    "-e",
+    "xpack.security.enabled=false",
+    "elasticsearch:9.2.0@sha256:c0e8efbd41e3bdc912293889bae4402f3166f8d5a642f7f4d711b58dd8c2877e"
+  ],
+  "ready": "curl -fsS \"http://127.0.0.1:18080/_cluster/health?wait_for_status=yellow&timeout=1s\"",
+  "test": "node \"$RAM_DIET/apps/elasticsearch.js\""
+}

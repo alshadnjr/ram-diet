@@ -1,0 +1,15 @@
+{
+  "name": "ram-diet",
+  "version": "0.1.0",
+  "description": "Find how little memory your Docker app really needs, by giving it less until it breaks.",
+  "keywords": ["docker", "memory", "oom", "rightsizing", "finops", "kubernetes", "performance-testing", "cost-optimization"],
+  "homepage": "https://alshadnjr.github.io/ram-diet/",
+  "repository": { "type": "git", "url": "git+https://github.com/alshadnjr/ram-diet.git" },
+  "bugs": "https://github.com/alshadnjr/ram-diet/issues",
+  "license": "MIT",
+  "author": "Alshadh",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "ram-diet": "src/cli.js" },
+  "files": ["src", "apps"]
+}

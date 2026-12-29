@@ -1,0 +1,12 @@
+{
+  "title": "Grafana",
+  "what": "3,000 page views, 20 at a time",
+  "from": "1g",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:3000",
+    "grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7"
+  ],
+  "ready": "curl -fsS \"http://127.0.0.1:18080/api/health\"",
+  "test": "node \"$RAM_DIET/apps/load.js\" \"http://127.0.0.1:18080/login\" 3000 20 'Grafana'"
+}

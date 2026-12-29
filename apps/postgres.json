@@ -1,0 +1,12 @@
+{
+  "title": "PostgreSQL",
+  "what": "a 500,000-row bank, 10,000 payments from 10 users",
+  "from": "1g",
+  "args": [
+    "-e",
+    "POSTGRES_PASSWORD=test",
+    "postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325"
+  ],
+  "ready": "docker run --rm --network container:$CONTAINER postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 pg_isready -h 127.0.0.1",
+  "test": "docker run --rm --network container:$CONTAINER -e PGPASSWORD=test postgres:17.12-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325 sh -ec 'pgbench -h 127.0.0.1 -U postgres -q -i -s 5 postgres; pgbench -h 127.0.0.1 -U postgres -c 10 -j 2 -t 1000 postgres'"
+}

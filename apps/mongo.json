@@ -1,0 +1,10 @@
+{
+  "title": "MongoDB",
+  "what": "100,000 documents stored, indexed and summed",
+  "from": "1g",
+  "args": [
+    "mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236"
+  ],
+  "ready": "docker run --rm --network container:$CONTAINER mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236 mongosh --quiet --eval 'db.runCommand({ping:1}).ok'",
+  "test": "docker run --rm --network container:$CONTAINER mongo:8.3.18@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236 mongosh --quiet --eval 'for (let b = 0; b < 100; b++) db.food.insertMany(Array.from({length: 1000}, (_, i) => ({n: b * 1000 + i, kind: i % 5, text: \"words to store \".repeat(20)}))); db.food.createIndex({kind: 1, n: 1}); for (let i = 0; i < 20; i++) { const all = db.food.aggregate([{$group: {_id: \"$kind\", count: {$sum: 1}}}]).toArray(); if (all.length !== 5 || all.some((k) => k.count !== 20000)) quit(1); }'"
+}

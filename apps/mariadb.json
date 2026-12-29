@@ -1,0 +1,12 @@
+{
+  "title": "MariaDB",
+  "what": "40,000 mixed queries from 10 users",
+  "from": "1g",
+  "args": [
+    "-e",
+    "MARIADB_ROOT_PASSWORD=test",
+    "mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8"
+  ],
+  "ready": "docker run --rm --network container:$CONTAINER mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8 mariadb-admin -h 127.0.0.1 -ptest ping",
+  "test": "docker run --rm --network container:$CONTAINER mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8 mariadb-slap -h 127.0.0.1 -ptest --concurrency=10 --number-of-queries=40000 --auto-generate-sql --auto-generate-sql-load-type=mixed --auto-generate-sql-write-number=1000 --auto-generate-sql-guid-primary"
+}

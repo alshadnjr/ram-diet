@@ -1,0 +1,10 @@
+{
+  "title": "RabbitMQ",
+  "what": "300,000 messages sent and received",
+  "from": "1g",
+  "args": [
+    "rabbitmq:4.4.2-alpine@sha256:8080b109cf21c965a4bc0015e93b1b64c07f435b1586a959990f7de742934b43"
+  ],
+  "ready": "docker run --rm --network container:$CONTAINER redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe nc -z 127.0.0.1 5672",
+  "test": "docker run --rm --network container:$CONTAINER pivotalrabbitmq/perf-test:latest@sha256:2d371331163b50dbc23372b90c4065a13e0d255d30771b94a2aa5a4efb74c598 --uri amqp://127.0.0.1 --producers 1 --consumers 1 --pmessages 300000 --cmessages 300000 --confirm 500 --size 1000"
+}

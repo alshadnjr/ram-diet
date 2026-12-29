@@ -1,0 +1,12 @@
+{
+  "title": "Prometheus",
+  "what": "8,000 queries, 20 at a time",
+  "from": "512m",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:9090",
+    "prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+  ],
+  "ready": "curl -fsS \"http://127.0.0.1:18080/-/ready\"",
+  "test": "node \"$RAM_DIET/apps/load.js\" \"http://127.0.0.1:18080/api/v1/query?query=sum(rate(prometheus_http_requests_total%5B1m%5D))\" 8000 20 '\"status\":\"success\"'"
+}

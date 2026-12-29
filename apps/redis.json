@@ -1,0 +1,15 @@
+{
+  "title": "Redis",
+  "what": "200,000 writes and 200,000 reads",
+  "from": "512m",
+  "args": [
+    "redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "redis-server",
+    "--save",
+    "",
+    "--appendonly",
+    "no"
+  ],
+  "ready": "docker run --rm --network container:$CONTAINER redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe redis-cli ping",
+  "test": "docker run --rm --network container:$CONTAINER redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe sh -ec 'redis-benchmark -q -t set,get -n 200000 -r 100000 -d 100 -c 50; test $(redis-cli dbsize) -gt 80000'"
+}

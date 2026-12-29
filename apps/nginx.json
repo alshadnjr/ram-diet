@@ -1,0 +1,12 @@
+{
+  "title": "nginx",
+  "what": "40,000 page views, 50 at a time",
+  "from": "512m",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:80",
+    "nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+  ],
+  "ready": "curl -fsS \"http://127.0.0.1:18080/\"",
+  "test": "node \"$RAM_DIET/apps/load.js\" \"http://127.0.0.1:18080/\" 40000 50 'Welcome to nginx'"
+}

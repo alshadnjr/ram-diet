@@ -1,0 +1,14 @@
+{
+  "title": "Gitea",
+  "what": "3,000 page views, 20 at a time",
+  "from": "1g",
+  "args": [
+    "-p",
+    "127.0.0.1:18080:3000",
+    "-e",
+    "GITEA__security__INSTALL_LOCK=true",
+    "gitea/gitea:29.0.0@sha256:33bc0c980fc8e4b4760f14b4c0beeed6c0539127f8c14d7b1a474091b54b2605"
+  ],
+  "ready": "curl -fsS \"http://127.0.0.1:18080/api/healthz\"",
+  "test": "node \"$RAM_DIET/apps/load.js\" \"http://127.0.0.1:18080/explore/repos\" 3000 20 'Gitea'"
+}
