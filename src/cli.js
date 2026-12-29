@@ -20,7 +20,7 @@ const help = `RAM Diet finds how little memory a Docker app needs, by giving it 
 
 Options
   --test <command>    tests the running app. Exit code 0 means it works.
-                      $CONTAINER holds the container's name.
+                      $CONTAINER holds the container's id.
   --ready <command>   succeeds once the app is ready to be tested.
                       Left out: the image's own health check, or else 3 seconds.
   --from <size>       the limit you use today, such as 512m or 2g (default 1g)
@@ -50,14 +50,6 @@ function numberOf(text, option, least) {
   return number;
 }
 
-/** These would fight with what RAM Diet does itself. @param {string[]} args */
-function checkDockerArgs(args) {
-  if (args.length === 0) throw new Problem('Which app? Put what you would write after "docker run" at the end, after --\nFor example: ram-diet --test "curl -f localhost:8080" -- -p 8080:80 nginx');
-  // shortcut: this looks at every word, so an app whose own command uses one of these must set it another way. Parse docker's flags properly if anyone hits that.
-  const taken = args.find((arg) => /^(--name|--memory|--memory-swap|--memory-reservation|--detach|--rm|--restart|--interactive|--tty|-m|-d|-it|-ti|-i|-t)(=|$)/.test(arg));
-  if (taken) throw new Problem(`Leave out ${taken}. RAM Diet sets the container's name, memory and clean-up itself.`);
-}
-
 const appNames = () =>
   readdirSync(appsFolder)
     .filter((file) => file.endsWith(".json"))
@@ -71,13 +63,21 @@ function readyMade(name) {
 
 async function main() {
   const { values, positionals } = parse();
-  if (values.help) return console.log(help.replace("APPS", appNames().join(", ").replace(/(.{40,50}), /g, `$1,\n${" ".repeat(22)}`)));
+  if (values.help)
+    return console.log(
+      help.replace(
+        "APPS",
+        appNames()
+          .join(", ")
+          .replace(/(.{40,50}), /g, `$1,\n${" ".repeat(22)}`),
+      ),
+    );
   if (values.version) return console.log(JSON.parse(readFileSync(`${root}package.json`, "utf8")).version);
 
   const made = values.app ? readyMade(values.app) : null;
   if (made && (positionals.length || values.test || values.ready)) throw new Problem("--app brings its own container and test, so leave out --test, --ready and everything after --");
   const args = made?.args ?? positionals;
-  checkDockerArgs(args);
+  if (args.length === 0) throw new Problem('Which app? Put what you would write after "docker run" at the end, after --\nFor example: ram-diet --test "curl -f localhost:8080" -- -p 8080:80 nginx');
   const from = megabytes(values.from ?? made?.from ?? "1g", "--from");
   const margin = numberOf(values.margin, "--margin", 0);
   const slow = numberOf(values.slow, "--slow", 1.1);
@@ -90,8 +90,9 @@ async function main() {
   if (!computer.swapLimit) console.error("Note: Docker here can't switch off swap, so the app may seem to need less memory than it does.");
 
   const { image, digest, health } = prepare(app, from);
+  if (!app.test) console.error("Note: no --test command, so the container has to finish by itself. Is it a server that keeps running? Stop this with Ctrl C and add --test.");
   if (app.test && !app.ready && !health) console.error("Note: no --ready command and no health check in the image, so the test starts after 3 seconds.");
-  console.log(`\nRAM Diet: ${image}\n\nFirst, ${size(from)}, to see what normal looks like.`);
+  console.log(`\nRAM Diet: ${image.split("@")[0]}\n\nFirst, ${size(from)}, to see what normal looks like.`);
 
   /** @param {import("./search.js").Try} t */
   const show = (t) => console.log(`${size(t.limit).padStart(9)}  ${t.outcome === "ok" ? "✓" : "✗"} ${words[t.outcome].padEnd(21)}${t.seconds === null ? "" : `${t.seconds.toFixed(1)} s`}`);

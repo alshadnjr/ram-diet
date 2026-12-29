@@ -22,13 +22,13 @@ export function label(facts) {
   /** @param {string} left @param {string} right */
   const row = (left, right) => `│ ${left}${" ".repeat(Math.max(1, width - left.length - right.length))}${right} │`;
   const line = (/** @type {string} */ mark) => `├${mark.repeat(width + 2)}┤`;
-  const cut = (/** @type {string} */ text) => (text.length > width ? `${text.slice(0, width - 1)}…` : text);
+  const cut = (/** @type {string} */ text) => (text.length >= width ? `${text.slice(0, width - 2)}…` : text);
   const saved = Math.round((1 - facts.suggested / facts.from) * 100);
   const speed = facts.check?.seconds ? facts.check.seconds / Math.max(...facts.baseline) : null;
   return [
     `┌${"─".repeat(width + 2)}┐`,
     row("MEMORY FACTS", ""),
-    row(cut(facts.image), ""),
+    row(cut(facts.image.split("@")[0] ?? ""), ""),
     line("━"),
     row("You give it", size(facts.from)),
     ...(facts.peak ? [row("Most it was seen using", size(facts.peak))] : []),

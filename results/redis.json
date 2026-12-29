@@ -1,0 +1,143 @@
+{
+  "app": "redis",
+  "title": "Redis",
+  "image": "redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+  "digest": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+  "date": "2026-12-29T15:28:48.323Z",
+  "machine": {
+    "docker": "29.10.2",
+    "system": "Ubuntu 24.04.5 LTS",
+    "cpus": 4,
+    "arch": "x86_64",
+    "cgroup": 1,
+    "memory": 16087,
+    "swapLimit": true,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "options": {
+    "from": 512,
+    "margin": 25,
+    "slow": 2,
+    "repeat": 3
+  },
+  "baseline": [
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 2.539,
+      "startSeconds": 0.353,
+      "detail": ""
+    },
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 2.553,
+      "startSeconds": 0.29,
+      "detail": ""
+    },
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 2.544,
+      "startSeconds": 0.314,
+      "detail": ""
+    }
+  ],
+  "peak": 21,
+  "slowAfter": 5.605,
+  "tries": [
+    {
+      "limit": 6,
+      "outcome": "killed",
+      "seconds": 0.249,
+      "startSeconds": 0.311,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 55,
+      "outcome": "ok",
+      "seconds": 2.818,
+      "startSeconds": 0.282,
+      "detail": ""
+    },
+    {
+      "limit": 18,
+      "outcome": "killed",
+      "seconds": 1.257,
+      "startSeconds": 0.345,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 31,
+      "outcome": "ok",
+      "seconds": 2.546,
+      "startSeconds": 0.32,
+      "detail": ""
+    },
+    {
+      "limit": 24,
+      "outcome": "ok",
+      "seconds": 2.667,
+      "startSeconds": 0.431,
+      "detail": ""
+    },
+    {
+      "limit": 21,
+      "outcome": "ok",
+      "seconds": 2.505,
+      "startSeconds": 0.322,
+      "detail": ""
+    },
+    {
+      "limit": 19,
+      "outcome": "killed",
+      "seconds": 1.319,
+      "startSeconds": 0.324,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 20,
+      "outcome": "ok",
+      "seconds": 2.595,
+      "startSeconds": 0.325,
+      "detail": ""
+    },
+    {
+      "limit": 20,
+      "outcome": "ok",
+      "seconds": 2.704,
+      "startSeconds": 0.296,
+      "detail": ""
+    },
+    {
+      "limit": 20,
+      "outcome": "ok",
+      "seconds": 2.836,
+      "startSeconds": 0.339,
+      "detail": ""
+    },
+    {
+      "limit": 25,
+      "outcome": "ok",
+      "seconds": 2.626,
+      "startSeconds": 0.322,
+      "detail": ""
+    }
+  ],
+  "lowest": 20,
+  "breaks": {
+    "limit": 19,
+    "outcome": "killed",
+    "seconds": 1.319,
+    "startSeconds": 0.324,
+    "detail": "Linux killed the app, because it needed more memory"
+  },
+  "suggested": 25,
+  "check": {
+    "limit": 25,
+    "outcome": "ok",
+    "seconds": 2.626,
+    "startSeconds": 0.322,
+    "detail": ""
+  }
+}

@@ -1,5 +1,5 @@
 // Runs the app once with a given memory limit and says what happened.
-// Every container is created here, has a name starting with "ram-diet-", and is removed again.
+// Every container is created here, and removed again by its id. Nothing else is touched.
 import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -9,6 +9,7 @@ import { setTimeout as sleep } from "node:timers/promises";
  * @typedef {{ start: number, test: number, slowAfter: number }} Patience seconds to wait for the app to start, for the test to end, and when a pass counts as too slow
  */
 
+/** @type {Set<string>} */
 const live = new Set();
 let count = 0;
 
@@ -40,36 +41,43 @@ export function machine() {
   };
 }
 
-/** @param {string} name */
-function remove(name) {
-  docker(["rm", "--force", "--volumes", name]);
-  live.delete(name);
+/** @param {string} id */
+function remove(id) {
+  docker(["rm", "--force", "--volumes", id]);
+  live.delete(id);
 }
 
 export function removeAll() {
-  for (const name of live) remove(name);
+  for (const id of live) remove(id);
 }
 
-/** @param {App} app @param {number} limit */
+/** @param {App} app @param {number} limit @returns the container's id */
 function create(app, limit) {
-  const name = `ram-diet-${process.pid}-${++count}`;
   // Swap is set to the same number, which means "no swap". Otherwise the app would spill to disk and seem fine.
-  const made = docker(["create", "--name", name, "--memory", `${limit}m`, "--memory-swap", `${limit}m`, ...app.args]);
-  live.add(name);
-  if (!made.ok) {
-    remove(name);
-    throw new Problem(`Docker couldn't create the container:\n${made.err}`);
-  }
-  return name;
+  const made = docker(["create", "--name", `ram-diet-${process.pid}-${++count}`, "--memory", `${limit}m`, "--memory-swap", `${limit}m`, ...app.args]);
+  if (!made.ok) throw new Problem(`Docker couldn't create the container:\n${made.err}`);
+  const id = made.out.split("\n").at(-1) ?? "";
+  live.add(id);
+  return id;
 }
 
 /** Downloads the image if needed, so the first run isn't timed with a download in it. @param {App} app @param {number} limit */
 export function prepare(app, limit) {
-  const name = create(app, limit);
-  const info = JSON.parse(docker(["inspect", name]).out)[0];
+  const id = create(app, limit);
+  const info = JSON.parse(docker(["inspect", id]).out)[0];
   const image = JSON.parse(docker(["image", "inspect", info.Image]).out)[0];
-  remove(name);
-  return { image: info.Config.Image, digest: image.RepoDigests?.[0]?.split("@")[1] ?? info.Image, health: Boolean(info.Config.Healthcheck?.Test?.length && info.Config.Healthcheck.Test[0] !== "NONE") };
+  remove(id);
+  // Docker has read the person's options by now, so nothing has to be guessed from their text.
+  const { Memory, MemorySwap, AutoRemove, RestartPolicy } = info.HostConfig;
+  if (Memory !== limit * 2 ** 20 || MemorySwap !== Memory)
+    throw new Problem("Leave out --memory (-m) and --memory-swap. RAM Diet sets those itself. Use --from for the memory you give the app today.");
+  if (AutoRemove) throw new Problem("Leave out --rm. RAM Diet has to look at the container after it stops, and then removes it.");
+  if (RestartPolicy.Name && RestartPolicy.Name !== "no") throw new Problem("Leave out --restart. A restarted app would hide the moment it broke.");
+  return {
+    image: info.Config.Image,
+    digest: image.RepoDigests?.[0]?.split("@")[1] ?? info.Image,
+    health: Boolean(info.Config.Healthcheck?.Test?.length && info.Config.Healthcheck.Test[0] !== "NONE"),
+  };
 }
 
 /** @param {string} name @returns {{ Running: boolean, OOMKilled: boolean, ExitCode: number, Error: string, Health?: { Status: string } }} */
@@ -149,9 +157,9 @@ function watchMemory(name) {
  * @returns {Promise<Try & { peak: number }>}
  */
 export async function runOnce(app, limit, patience, health) {
-  const name = create(app, limit);
-  const env = { ...process.env, ...app.env, CONTAINER: name };
-  const stopWatching = watchMemory(name);
+  const id = create(app, limit);
+  const env = { ...process.env, ...app.env, CONTAINER: id };
+  const stopWatching = watchMemory(id);
   const began = performance.now();
   /** @type {number | null} */
   let startSeconds = null;
@@ -162,38 +170,38 @@ export async function runOnce(app, limit, patience, health) {
   /** The app stopped, or part of it was killed. @param {ReturnType<typeof stateOf>} state */
   const death = (state) => {
     if (state.OOMKilled) return answer("killed", state.Running ? "Linux killed part of the app, because it needed more memory" : "Linux killed the app, because it needed more memory");
-    return answer("crashed", `the app stopped with code ${state.ExitCode}\n${lastWords(name)}`.trim());
+    return answer("crashed", `the app stopped with code ${state.ExitCode}\n${lastWords(id)}`.trim());
   };
 
   try {
-    const started = docker(["start", name]);
+    const started = docker(["start", id]);
     if (!started.ok) {
       const memory = /OOM|memory limit too low|cannot allocate memory/i.test(started.err);
       return answer(memory ? "killed" : "crashed", memory ? "there wasn't enough memory to start the app at all" : started.err);
     }
 
     if (app.test === null) {
-      const done = await shell(`docker wait ${name}`, { cwd: app.cwd, env, seconds: patience.test });
+      const done = await shell(`docker wait ${id}`, { cwd: app.cwd, env, seconds: patience.test });
       seconds = (performance.now() - began) / 1000;
-      const state = stateOf(name);
+      const state = stateOf(id);
       if (done.timedOut) return state.OOMKilled ? death(state) : answer("slow", "it was still running when time ran out");
       if (state.OOMKilled || state.ExitCode !== 0) return death(state);
     } else {
       for (let ready = false; !ready; ) {
-        const state = stateOf(name);
+        const state = stateOf(id);
         if (!state.Running || state.OOMKilled) return death(state);
         if (app.ready) ready = (await shell(app.ready, { cwd: app.cwd, env, seconds: 10 })).code === 0;
         else if (health) ready = state.Health?.Status === "healthy";
         else ready = performance.now() - began > 3000;
         if (ready) break;
-        if ((performance.now() - began) / 1000 > patience.start) return answer("unready", `it wasn't ready after ${Math.round(patience.start)} seconds\n${lastWords(name)}`.trim());
+        if ((performance.now() - began) / 1000 > patience.start) return answer("unready", `it wasn't ready after ${Math.round(patience.start)} seconds\n${lastWords(id)}`.trim());
         await sleep(200);
       }
       startSeconds = (performance.now() - began) / 1000;
 
       // If the app dies, a test can hang for minutes waiting for it. Give it 2 seconds, then stop it.
       const died = new AbortController();
-      const waiting = spawn("docker", ["wait", name], { stdio: "ignore" });
+      const waiting = spawn("docker", ["wait", id], { stdio: "ignore" });
       waiting.on("error", () => {});
       waiting.on("exit", (code) => code === 0 && setTimeout(() => died.abort(), 2000).unref());
       const testBegan = performance.now();
@@ -201,7 +209,7 @@ export async function runOnce(app, limit, patience, health) {
       seconds = (performance.now() - testBegan) / 1000;
       waiting.removeAllListeners("exit");
       waiting.kill();
-      const state = stateOf(name);
+      const state = stateOf(id);
       if (state.OOMKilled || !state.Running) return death(state);
       if (test.timedOut) return answer("slow", "the test was still running when time ran out");
       if (test.code !== 0) return answer("failed", `the test failed with code ${test.code}\n${test.output.slice(-600)}`.trim());
@@ -210,6 +218,6 @@ export async function runOnce(app, limit, patience, health) {
     return answer("ok", "");
   } finally {
     stopWatching();
-    remove(name);
+    remove(id);
   }
 }

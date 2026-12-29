@@ -10,7 +10,10 @@ async function ask(path, options) {
 }
 
 for (let start = 0; start < 20_000; start += 2000) {
-  const lines = Array.from({ length: 2000 }, (_, i) => `{"index":{}}\n${JSON.stringify({ n: start + i, kind: kinds[(start + i) % 5], text: `${"words to search through ".repeat(20)}${start + i}` })}\n`);
+  const lines = Array.from(
+    { length: 2000 },
+    (_, i) => `{"index":{}}\n${JSON.stringify({ n: start + i, kind: kinds[(start + i) % 5], text: `${"words to search through ".repeat(20)}${start + i}` })}\n`,
+  );
   const done = await ask("/food/_bulk", { method: "POST", headers: { "content-type": "application/x-ndjson" }, body: lines.join("") });
   if (done.errors) throw new Error("some documents were not stored");
 }

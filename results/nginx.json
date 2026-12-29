@@ -1,0 +1,88 @@
+{
+  "app": "nginx",
+  "title": "nginx",
+  "image": "nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8",
+  "digest": "sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8",
+  "date": "2026-12-29T15:28:08.739Z",
+  "machine": {
+    "docker": "29.10.2",
+    "system": "Ubuntu 24.04.5 LTS",
+    "cpus": 4,
+    "arch": "x86_64",
+    "cgroup": 1,
+    "memory": 16087,
+    "swapLimit": true,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "options": {
+    "from": 512,
+    "margin": 25,
+    "slow": 2,
+    "repeat": 3
+  },
+  "baseline": [
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 4.046,
+      "startSeconds": 0.188,
+      "detail": ""
+    },
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 3.79,
+      "startSeconds": 0.17,
+      "detail": ""
+    },
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 3.67,
+      "startSeconds": 0.197,
+      "detail": ""
+    }
+  ],
+  "peak": 6,
+  "slowAfter": 8.591,
+  "tries": [
+    {
+      "limit": 6,
+      "outcome": "ok",
+      "seconds": 3.673,
+      "startSeconds": 0.202,
+      "detail": ""
+    },
+    {
+      "limit": 6,
+      "outcome": "ok",
+      "seconds": 3.553,
+      "startSeconds": 0.178,
+      "detail": ""
+    },
+    {
+      "limit": 6,
+      "outcome": "ok",
+      "seconds": 3.635,
+      "startSeconds": 0.19,
+      "detail": ""
+    },
+    {
+      "limit": 8,
+      "outcome": "ok",
+      "seconds": 3.462,
+      "startSeconds": 0.181,
+      "detail": ""
+    }
+  ],
+  "lowest": 6,
+  "breaks": null,
+  "suggested": 8,
+  "check": {
+    "limit": 8,
+    "outcome": "ok",
+    "seconds": 3.462,
+    "startSeconds": 0.181,
+    "detail": ""
+  }
+}

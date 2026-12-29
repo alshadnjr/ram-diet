@@ -2,14 +2,54 @@
   "name": "ram-diet",
   "version": "0.1.0",
   "description": "Find how little memory your Docker app really needs, by giving it less until it breaks.",
-  "keywords": ["docker", "memory", "oom", "rightsizing", "finops", "kubernetes", "performance-testing", "cost-optimization"],
+  "keywords": [
+    "docker",
+    "memory",
+    "oom",
+    "rightsizing",
+    "finops",
+    "kubernetes",
+    "performance-testing",
+    "cost-optimization"
+  ],
   "homepage": "https://alshadnjr.github.io/ram-diet/",
-  "repository": { "type": "git", "url": "git+https://github.com/alshadnjr/ram-diet.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alshadnjr/ram-diet.git"
+  },
   "bugs": "https://github.com/alshadnjr/ram-diet/issues",
   "license": "MIT",
   "author": "Alshadh",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "bin": { "ram-diet": "src/cli.js" },
-  "files": ["src", "apps"]
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ram-diet": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "apps"
+  ],
+  "scripts": {
+    "dev": "vite site",
+    "check": "tsc && biome check .",
+    "test": "node --test test/*.test.js",
+    "test:docker": "node --test test/docker/*.test.js",
+    "site:build": "vite build site",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@fontsource-variable/libre-franklin": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
 }

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>RAM Diet: find how little memory your app needs</title>
+    <meta name="description" content="RAM Diet gives a Docker app less and less memory until it breaks, while running your own test. Then it suggests a safe limit. Free and open source." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta property="og:title" content="RAM Diet" />
+    <meta property="og:description" content="Give your app less memory until it breaks. Then you know what it needs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://alshadnjr.github.io/ram-diet/" />
+    <meta property="og:image" content="https://alshadnjr.github.io/ram-diet/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#b7d3e2" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#try">Skip to the demo</a>
+    <header class="bar" id="bar">
+      <a class="mark" href="#top" aria-label="RAM Diet, back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 2h26v5H3zM3 25h26v5H3z" /><path class="tin" d="M7 9h18l-3 3.5 3 3.5-3 3.5 3 3.5H7l3-3.5L7 16l3-3.5z" /></svg>
+        <span>RAM Diet</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#how">How it works</a>
+        <a href="#board">Scoreboard</a>
+        <a href="#yours">Your app</a>
+        <a href="https://github.com/alshadnjr/ram-diet">GitHub</a>
+      </nav>
+      <button class="flat" id="theme" type="button"><span class="dial" aria-hidden="true"></span><span id="theme-name">Dark</span></button>
+      <button class="flat" id="open-commands" type="button" aria-haspopup="dialog"><span>Menu</span> <kbd>Ctrl K</kbd></button>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="try" aria-labelledby="title">
+        <div class="words">
+          <h1 id="title">Put your app on a RAM diet.</h1>
+          <p class="lead">RAM Diet gives a Docker app less and less memory while testing it, until it breaks. Then it tells you a safe limit.</p>
+        </div>
+
+        <canvas id="can" aria-hidden="true"></canvas>
+        <div class="tin-stage" id="tin-stage" aria-hidden="true"></div>
+
+        <div class="controls">
+          <div class="row">
+            <button class="push" id="find" type="button" data-magnetic><span>Find its limit</span></button>
+            <p class="or">or take memory away yourself</p>
+          </div>
+          <div class="slide">
+            <input id="memory" type="range" min="0" max="1" step="1" value="0" aria-label="Take memory away" />
+            <div class="ends" aria-hidden="true"><span id="end-most">512 MB</span><span>Less memory</span><span id="end-least">6 MB</span></div>
+          </div>
+          <p class="short-answer" id="short-answer" aria-hidden="true"></p>
+          <div class="chips" id="apps" role="group" aria-label="Which app"></div>
+          <p class="note">Every stop on the slider is a real run that we recorded.</p>
+        </div>
+
+        <article class="label" id="label" aria-labelledby="label-title">
+          <h2 id="label-title">Memory Facts</h2>
+          <p class="serving"><span id="label-app"></span><span id="label-test"></span></p>
+          <div class="now" id="now" aria-live="polite">
+            <p><span>Memory</span><strong id="now-size"></strong></p>
+            <p class="verdict" id="verdict" data-ok="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="verdict-mark" /></svg><b id="verdict-word"></b> <span id="verdict-why"></span></p>
+          </div>
+          <dl>
+            <div><dt>Test time</dt><dd id="fact-time"></dd></div>
+            <div><dt>Breaks at</dt><dd id="fact-breaks"></dd></div>
+            <div><dt>Lowest that passed 3 of 3</dt><dd id="fact-lowest"></dd></div>
+            <div class="big"><dt>Suggested limit</dt><dd id="fact-suggested"></dd></div>
+          </dl>
+          <p class="foot">With a 25% safety margin. It fits this test only. An app with more data or more users needs more.</p>
+        </article>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="how-pin">
+          <div class="how-words">
+            <h2 id="how-title">It squeezes, tests, and writes down what happens.</h2>
+            <ol class="steps">
+              <li><h3>First, plenty.</h3><p>Your test runs three times with the memory you give the app today. Now it knows what normal looks like.</p></li>
+              <li><h3>Then halfway down, again and again.</h3><p>If the test still passes, it takes more away. If the app is killed, gives wrong answers or gets twice as slow, it gives some back.</p></li>
+              <li><h3>Once is luck. Three times is an answer.</h3><p>The lowest limit has to pass three times in a row. Then a margin is added, and that limit is tested too.</p></li>
+            </ol>
+          </div>
+          <figure class="chart">
+            <figcaption>Every try with <b id="chart-app"></b>, in order</figcaption>
+            <div class="plot" id="plot"></div>
+            <p class="key"><span class="ok">✓ works</span><span class="bad">✕ breaks</span><span class="sum-line" id="chart-limit"></span></p>
+            <details><summary>Show the tries as a table</summary><div class="scroll"><table id="tries"><thead><tr><th scope="col">Try</th><th scope="col">Memory</th><th scope="col">What happened</th><th scope="col">Time</th></tr></thead><tbody></tbody></table></div></details>
+          </figure>
+        </div>
+      </section>
+
+      <section class="board" id="board" aria-labelledby="board-title">
+        <div class="wrap">
+          <h2 id="board-title"><span id="board-count">Twelve</span> popular apps, squeezed.</h2>
+          <p class="lead">Measured with RAM Diet, each with its own test. Press an app to squeeze it yourself.</p>
+          <div class="chips" id="sort" role="group" aria-label="Order"></div>
+          <div class="boards">
+            <table>
+              <caption class="hidden">How much memory each app needed in our test</caption>
+              <thead><tr><th scope="col">App</th><th scope="col">The test</th><th scope="col">Breaks at</th><th scope="col">What happens</th><th scope="col">Suggested</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p class="fine" id="board-note"></p>
+        </div>
+      </section>
+
+      <section class="yours" id="yours" aria-labelledby="yours-title">
+        <div class="wrap">
+          <h2 id="yours-title">Now your app.</h2>
+          <p class="lead">Fill in three things and copy the command. You need Docker and Node 20 or newer.</p>
+          <form id="build" autocomplete="off">
+            <div class="field"><label for="run">How do you start it?</label><p id="run-help">What you write after <code>docker run</code>.</p><input id="run" type="text" spellcheck="false" aria-describedby="run-help" value="-p 3000:3000 my-app" /></div>
+            <div class="field"><label for="test">How do you test it?</label><p id="test-help">Any command that fails when the app is broken. Leave it empty if the container is a job that ends by itself.</p><input id="test" type="text" spellcheck="false" aria-describedby="test-help" value="npm run test:api" /></div>
+            <div class="field short"><label for="from">Memory it gets today</label><p id="from-help">Such as 512m or 2g.</p><input id="from" type="text" spellcheck="false" aria-describedby="from-help from-wrong" value="1g" /><p class="wrong" id="from-wrong" role="alert"></p></div>
+          </form>
+          <div class="code"><code id="command"></code><button class="push" id="copy" type="button"><span>Copy</span></button></div>
+          <div class="trust">
+            <article><h3>It leaves your app alone</h3><p>It starts its own copy, removes it afterwards, and never touches containers that are already running.</p></article>
+            <article><h3>Your test decides</h3><p>If real use is heavier than your test, the app needs more than the answer. A good test does what your busiest hour does.</p></article>
+            <article><h3>A smaller limit isn't a smaller bill</h3><p>You save when more apps fit on one server, or when you can rent a smaller one.</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="huge" aria-hidden="true">RAM Diet</p>
+      <div class="feet">
+        <p>Free and open source, under the MIT licence. This page has no trackers.</p>
+        <p><a href="https://github.com/alshadnjr/ram-diet">Code</a> <a href="https://github.com/alshadnjr/ram-diet/issues">Report a problem</a> <a href="https://github.com/alshadnjr">Made by Alshadh</a></p>
+      </div>
+    </footer>
+
+    <dialog id="commands" aria-label="Menu">
+      <input id="command-input" type="text" role="combobox" aria-expanded="true" aria-controls="command-list" aria-autocomplete="list" placeholder="What do you want to do?" aria-label="Search the menu" autocomplete="off" />
+      <ul id="command-list" role="listbox" aria-label="Menu"></ul>
+    </dialog>
+    <p id="toast" role="status"></p>
+    <noscript><p class="noscript">The demo needs JavaScript. The tool, the results and the code are on <a href="https://github.com/alshadnjr/ram-diet">GitHub</a>.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
