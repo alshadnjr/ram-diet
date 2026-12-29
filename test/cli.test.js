@@ -85,6 +85,6 @@ test("the README shows the recorded numbers", () => {
     const row = readme.split("\n").find((line) => line.startsWith(`| **${title}**`)) ?? "";
     for (const part of [size(peak), `${size(breaks.limit)}, ${words[/** @type {import("../src/search.js").Outcome} */ (breaks.outcome)]}`, size(lowest), `**${size(suggested)}**`])
       assert.ok(row.includes(part), `${title}: ${part} is not in its row`);
-    assert.ok(readme.includes(`\`${app}\``), `--app ${app} is not in the README`);
+    assert.ok(readme.includes(`\`--app ${app}\``), `--app ${app} is not in the README`);
   }
 });
