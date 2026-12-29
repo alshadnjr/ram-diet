@@ -20,6 +20,7 @@ for (const [name, args, says] of /** @type {[string, string[], RegExp][]} */ ([
   ["a size with a fraction of a MB", ["--from", "10.5m", "--", "nginx"], /512m or 2g/],
   ["a margin that isn't a number", ["--margin", "lots", "--", "nginx"], /--margin lots/],
   ["a slow below normal", ["--slow", "1", "--", "nginx"], /--slow 1/],
+  ["a file in a folder that isn't there", ["--json", "no-such-folder/r.json", "--", "nginx"], /folder doesn't exist/],
   ["an unknown ready-made app", ["--app", "../package"], /no ready-made app/],
   ["a ready-made app with its own test", ["--app", "redis", "--test", "true"], /leave out --test/],
 ]))

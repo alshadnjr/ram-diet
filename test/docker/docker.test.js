@@ -76,6 +76,7 @@ test("options for the app itself, such as -m, are left alone", async () => {
 
 for (const [name, args, says] of /** @type {[string, string[], RegExp][]} */ ([
   ["memory options", ["--", "-m", "100m", image], /Leave out --memory/],
+  ["-d", ["--", "-dp", "8080:80", image], /Leave out -d/],
   ["--rm", ["--", "--rm", image], /Leave out --rm/],
   ["--restart", ["--", "--restart", "always", image], /Leave out --restart/],
   ["an image that doesn't exist", ["--", "ram-diet-no-such-image-here"], /couldn't create/],
@@ -88,10 +89,14 @@ for (const [name, args, says] of /** @type {[string, string[], RegExp][]} */ ([
     assert.match(text, says);
   });
 
-test("Ctrl C removes the container", { skip: process.platform === "win32" }, async () => {
-  const child = spawn(process.execPath, [cliFile, "--from", "64m", "--", image, "sleep", "100"]);
+test("Ctrl C removes the container, and stops the test", { skip: process.platform === "win32" }, async () => {
+  const child = spawn(process.execPath, [cliFile, "--from", "64m", "--ready", "true", "--test", "sleep 97.531", "--", image, "sleep", "100"]);
+  const testing = () => spawnSync("pgrep", ["-f", "^sleep 97.531"], { encoding: "utf8" }).stdout.trim();
   await new Promise((done) => setTimeout(done, 3000));
+  assert.ok(testing(), "the test had not started yet");
   child.kill("SIGINT");
   const code = await new Promise((done) => child.on("close", done));
   assert.equal(code, 130);
+  await new Promise((done) => setTimeout(done, 500));
+  assert.equal(testing(), "", "the test is still running");
 });

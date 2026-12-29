@@ -11,6 +11,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 /** @type {Set<string>} */
 const live = new Set();
+/** Stops each command of the person that is still running. @type {Set<() => void>} */
+const running = new Set();
 let count = 0;
 
 /** A problem the person can fix. It is shown without a stack trace. */
@@ -48,6 +50,7 @@ function remove(id) {
 }
 
 export function removeAll() {
+  for (const stop of running) stop();
   for (const id of live) remove(id);
 }
 
@@ -55,6 +58,7 @@ export function removeAll() {
 function create(app, limit) {
   // Swap is set to the same number, which means "no swap". Otherwise the app would spill to disk and seem fine.
   const made = docker(["create", "--name", `ram-diet-${process.pid}-${++count}`, "--memory", `${limit}m`, "--memory-swap", `${limit}m`, ...app.args]);
+  if (/unknown (shorthand )?flag: ('d'|--detach)/.test(made.err)) throw new Problem("Leave out -d (--detach). RAM Diet already runs the app in the background.");
   if (!made.ok) throw new Problem(`Docker couldn't create the container:\n${made.err}`);
   const id = made.out.split("\n").at(-1) ?? "";
   live.add(id);
@@ -125,10 +129,12 @@ export function shell(command, { cwd, env, seconds, signal }) {
       }, seconds * 1000),
     );
     signal?.addEventListener("abort", stop, { once: true });
+    running.add(stop);
     child.on("error", (error) => keep(Buffer.from(String(error))));
     child.on("close", (code) => {
       for (const timer of timers) clearTimeout(timer);
       signal?.removeEventListener("abort", stop);
+      running.delete(stop);
       resolve({ code, timedOut, output: output.trim() });
     });
   });

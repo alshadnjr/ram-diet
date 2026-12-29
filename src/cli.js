@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { accessSync, constants, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { cpus } from "node:os";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { machine, Problem, prepare, removeAll, runOnce } from "./docker.js";
@@ -84,6 +85,14 @@ async function main() {
   const repeat = Math.round(numberOf(values.repeat, "--repeat", 1));
   const timeout = numberOf(values.timeout, "--timeout", 1);
   const app = { args, test: made?.test ?? values.test ?? null, ready: made?.ready ?? values.ready ?? null, cwd: process.cwd(), env: { RAM_DIET: root } };
+
+  // Better to hear this now than after a long measurement.
+  if (values.json)
+    try {
+      accessSync(dirname(values.json), constants.W_OK);
+    } catch {
+      throw new Problem(`--json ${values.json}: that folder doesn't exist, or can't be written to.`);
+    }
 
   const computer = machine();
   if (from > computer.memory) throw new Problem(`--from ${size(from)} is more than this machine has for Docker (${size(computer.memory)}).`);

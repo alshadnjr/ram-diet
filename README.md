@@ -195,8 +195,8 @@ Everything here runs again on every change, and the website is only published wh
 | What                | How                                                                                             | Checks                       |
 | ------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------- |
 | **The search**      | six groups of pretend apps, with needs from 7 MB to 8 GB, shaky ones included                   | 6                            |
-| **The command**     | wrong input, missing Docker, output, and the published numbers                                  | 15                           |
-| **Real containers** | apps that are killed, give wrong answers, hang, or lose a helper process; clean-up after Ctrl C | 12                           |
+| **The command**     | wrong input, missing Docker, output, and the published numbers                                  | 16                           |
+| **Real containers** | apps that are killed, give wrong answers, hang, or lose a helper process; clean-up after Ctrl C | 13                           |
 | **The website**     | every button, keyboard only, light and dark, nine screen widths, no 3D, accessibility           | 15, on 5 browsers and phones |
 
 ## Working on the code
