@@ -79,11 +79,12 @@ test("every ready-made app has a recorded result that adds up", () => {
 });
 
 test("the README shows the recorded numbers", () => {
-  const readme = readFileSync(`${root}README.md`, "utf8");
+  const readme = readFileSync(`${root}README.md`, "utf8").replaceAll("\u00a0", " ");
   for (const file of readdirSync(`${root}results`)) {
     const { title, app, peak, breaks, lowest, suggested } = JSON.parse(readFileSync(`${root}results/${file}`, "utf8"));
     const row = readme.split("\n").find((line) => line.startsWith(`| **${title}**`)) ?? "";
-    for (const part of [size(peak), `${size(breaks.limit)}, ${words[/** @type {import("../src/search.js").Outcome} */ (breaks.outcome)]}`, size(lowest), `**${size(suggested)}**`, `--app ${app}`])
+    for (const part of [size(peak), `${size(breaks.limit)}, ${words[/** @type {import("../src/search.js").Outcome} */ (breaks.outcome)]}`, size(lowest), `**${size(suggested)}**`])
       assert.ok(row.includes(part), `${title}: ${part} is not in its row`);
+    assert.ok(readme.includes(`\`${app}\``), `--app ${app} is not in the README`);
   }
 });

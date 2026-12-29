@@ -48,7 +48,8 @@ npx github:alshadnjr/ram-diet --app redis
 Write `--`, and then exactly what you would write after `docker run`:
 
 ```sh
-npx github:alshadnjr/ram-diet --from 1g --test "npm run test:api" -- -p 3000:3000 my-app
+npx github:alshadnjr/ram-diet --from 1g \
+  --test "npm run test:api" -- -p 3000:3000 my-app
 ```
 
 - `--from` is the memory you give the app today.
@@ -89,22 +90,24 @@ Your commands run in your own shell and can use `$CONTAINER`, the container's id
 
 ## Scoreboard
 
-Twelve popular apps, measured with this tool on a machine with 4 processors. Every row can be repeated with one command, and every single try is in [`results/`](results).
+Twelve popular apps, measured with this tool on a machine with 4 processors. Every single try is in [`results/`](results).
 
-| App               | The test                                          | Seen using, with plenty | Breaks at        | Lowest that passed 3 of 3 | Suggested  | Repeat it             |
-| ----------------- | ------------------------------------------------- | ----------------------- | ---------------- | ------------------------- | ---------- | --------------------- |
-| **nginx**         | 40,000 page views, 50 at a time                   | 7 MB                    | 6 MB, killed     | 7 MB                      | **9 MB**   | `--app nginx`         |
-| **Redis**         | 200,000 writes and 200,000 reads                  | 21 MB                   | 19 MB, killed    | 20 MB                     | **25 MB**  | `--app redis`         |
-| **Memcached**     | 60,000 values stored and read back                | 39 MB                   | 38 MB, killed    | 39 MB                     | **49 MB**  | `--app memcached`     |
-| **Prometheus**    | 8,000 queries, 20 at a time                       | 59 MB                   | 47 MB, too slow  | 48 MB                     | **60 MB**  | `--app prometheus`    |
-| **PostgreSQL**    | a 500,000-row bank, 10,000 payments from 10 users | 176 MB                  | 100 MB, killed   | 104 MB                    | **130 MB** | `--app postgres`      |
-| **MariaDB**       | 40,000 mixed queries from 10 users                | 133 MB                  | 114 MB, killed   | 117 MB                    | **147 MB** | `--app mariadb`       |
-| **RabbitMQ**      | 300,000 messages sent and received                | 143 MB                  | 135 MB, killed   | 138 MB                    | **173 MB** | `--app rabbitmq`      |
-| **Gitea**         | 3,000 page views, 20 at a time                    | 251 MB                  | 164 MB, too slow | 168 MB                    | **210 MB** | `--app gitea`         |
-| **MongoDB**       | 100,000 documents stored, indexed and summed      | 180 MB                  | 182 MB, killed   | 189 MB                    | **237 MB** | `--app mongo`         |
-| **Grafana**       | 3,000 page views, 20 at a time                    | 688 MB                  | 346 MB, killed   | 360 MB                    | **450 MB** | `--app grafana`       |
-| **n8n**           | 3,000 requests, 20 at a time                      | 719 MB                  | 598 MB, crashed  | 612 MB                    | **765 MB** | `--app n8n`           |
-| **Elasticsearch** | 20,000 documents stored, 600 searches             | 2.59 GB                 | 724 MB, killed   | 752 MB                    | **940 MB** | `--app elasticsearch` |
+| App               | Seen using | Breaks at        | Lowest that passed | Suggested  | The test                                          |
+| ----------------- | ---------- | ---------------- | ------------------ | ---------- | ------------------------------------------------- |
+| **nginx**         | 7 MB       | 6 MB, killed     | 7 MB               | **9 MB**   | 40,000 page views, 50 at a time                   |
+| **Redis**         | 21 MB      | 19 MB, killed    | 20 MB              | **25 MB**  | 200,000 writes and 200,000 reads                  |
+| **Memcached**     | 39 MB      | 38 MB, killed    | 39 MB              | **49 MB**  | 60,000 values stored and read back                |
+| **Prometheus**    | 59 MB      | 47 MB, too slow  | 48 MB              | **60 MB**  | 8,000 queries, 20 at a time                       |
+| **PostgreSQL**    | 176 MB     | 100 MB, killed   | 104 MB             | **130 MB** | a 500,000-row bank, 10,000 payments from 10 users |
+| **MariaDB**       | 133 MB     | 114 MB, killed   | 117 MB             | **147 MB** | 40,000 mixed queries from 10 users                |
+| **RabbitMQ**      | 143 MB     | 135 MB, killed   | 138 MB             | **173 MB** | 300,000 messages sent and received                |
+| **Gitea**         | 251 MB     | 164 MB, too slow | 168 MB             | **210 MB** | 3,000 page views, 20 at a time                    |
+| **MongoDB**       | 180 MB     | 182 MB, killed   | 189 MB             | **237 MB** | 100,000 documents stored, indexed and summed      |
+| **Grafana**       | 688 MB     | 346 MB, killed   | 360 MB             | **450 MB** | 3,000 page views, 20 at a time                    |
+| **n8n**           | 719 MB     | 598 MB, crashed  | 612 MB             | **765 MB** | 3,000 requests, 20 at a time                      |
+| **Elasticsearch** | 2.59 GB    | 724 MB, killed   | 752 MB             | **940 MB** | 20,000 documents stored, 600 searches             |
+
+To repeat a row, use `--app` with `nginx`, `redis`, `memcached`, `prometheus`, `postgres`, `mariadb`, `rabbitmq`, `gitea`, `mongo`, `grafana`, `n8n` or `elasticsearch`.
 
 "Seen using" is the most that `docker stats` showed while the app had plenty. It looks about once a second, so short peaks are missed.
 
