@@ -135,6 +135,20 @@ The search is about 90 lines in [`src/search.js`](src/search.js), and the part t
 
 As much as you trust your test. What we checked:
 
+**Does it give the same answer twice?** We measured all twelve apps again:
+
+|                                                     | First  | Again            |
+| --------------------------------------------------- | ------ | ---------------- |
+| nginx                                               | 7 MB   | 6 MB             |
+| Redis, Memcached, PostgreSQL, MariaDB, MongoDB, n8n |        | exactly the same |
+| Gitea                                               | 168 MB | 167 MB           |
+| Prometheus                                          | 48 MB  | 46 MB            |
+| RabbitMQ                                            | 138 MB | 143 MB           |
+| Grafana                                             | 360 MB | 375 MB           |
+| Elasticsearch                                       | 752 MB | 724 MB           |
+
+So it's within 5%, or 1 MB for the tiny ones. The 25% margin is there to cover that. RabbitMQ once needed 151 MB while the machine was busy with other work, so let the machine rest while you measure.
+
 What it can't know:
 
 - **A light test gives a low number.** Memory that only fills after days, with real users or with real data, doesn't show up in a short test.
