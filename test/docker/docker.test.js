@@ -49,7 +49,8 @@ test("a job that holds 40 MB breaks just around there", async () => {
 test("a killed helper counts, even when the app itself survives and the test passes", async () => {
   const { text, result } = await diet(["--from", "128m", "--repeat", "1", "--ready", "true", "--test", "sleep 1.5", "--", image, "sh", "-c", `(${eat(30)}); sleep 60`]);
   assert.equal(result?.breaks.outcome, "killed", text);
-  assert.match(result.breaks.detail, /part of the app/);
+  // Some machines (cgroup 2) kill the whole container at once, others only the helper.
+  assert.match(result.breaks.detail, /^Linux killed/);
   assert.ok(result.lowest >= 30);
 });
 

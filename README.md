@@ -15,7 +15,7 @@
 
 </div>
 
-How much memory should an app get? It's tempting to guess, and then double it to be safe. Watching the app doesn't settle it either, because many apps use whatever they are given. We gave Elasticsearch 4 GB and saw it use 2.59 GB. It passed the same test with **752 MB**.
+How much memory should an app get? It's tempting to guess, and then double it to be safe. Watching the app doesn't settle it either, because many apps use whatever they are given. We gave Elasticsearch 4 GB and saw it use 2.59 GB. It passed the same test with **752 MB**. Watching can also say too little: MongoDB was seen using 180 MB, and was killed at 182 MB.
 
 RAM Diet tries it. It runs your app with less and less memory and runs **your own test** each time, until the app is killed, gives wrong answers or gets too slow. Then it adds a safety margin, and tests that limit too.
 
@@ -159,10 +159,10 @@ Everything here runs again on every change, and the website is only published wh
 
 | What                | How                                                                                             | Checks                       |
 | ------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------- |
-| **The search**      | pretend apps with every need from 7 MB to 8 GB, shaky ones included                             | 6                            |
-| **The command**     | wrong input, missing Docker, output, and the published numbers                                  | 14                           |
+| **The search**      | six groups of pretend apps, with needs from 7 MB to 8 GB, shaky ones included                   | 6                            |
+| **The command**     | wrong input, missing Docker, output, and the published numbers                                  | 15                           |
 | **Real containers** | apps that are killed, give wrong answers, hang, or lose a helper process; clean-up after Ctrl C | 12                           |
-| **The website**     | every button, keyboard only, light and dark, nine screen widths, no 3D, accessibility           | 17, on 5 browsers and phones |
+| **The website**     | every button, keyboard only, light and dark, nine screen widths, no 3D, accessibility           | 15, on 5 browsers and phones |
 
 ## Working on the code
 
