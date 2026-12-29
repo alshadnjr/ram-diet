@@ -1,0 +1,164 @@
+{
+  "app": "prometheus",
+  "title": "Prometheus",
+  "image": "prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+  "digest": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+  "date": "2026-12-29T15:53:30.440Z",
+  "machine": {
+    "docker": "29.10.2",
+    "system": "Ubuntu 24.04.5 LTS",
+    "cpus": 4,
+    "arch": "x86_64",
+    "cgroup": 1,
+    "memory": 16087,
+    "swapLimit": true,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "options": {
+    "from": 512,
+    "margin": 25,
+    "slow": 2,
+    "repeat": 3
+  },
+  "baseline": [
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 4.18,
+      "startSeconds": 0.428,
+      "detail": ""
+    },
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 3.753,
+      "startSeconds": 0.414,
+      "detail": ""
+    },
+    {
+      "limit": 512,
+      "outcome": "ok",
+      "seconds": 3.957,
+      "startSeconds": 0.406,
+      "detail": ""
+    }
+  ],
+  "peak": 59,
+  "slowAfter": 8.86,
+  "tries": [
+    {
+      "limit": 6,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 55,
+      "outcome": "ok",
+      "seconds": 5.302,
+      "startSeconds": 0.408,
+      "detail": ""
+    },
+    {
+      "limit": 18,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 31,
+      "outcome": "killed",
+      "seconds": 2.934,
+      "startSeconds": 0.404,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 41,
+      "outcome": "slow",
+      "seconds": 16.068,
+      "startSeconds": 0.415,
+      "detail": "it passed, but took 16.1 seconds"
+    },
+    {
+      "limit": 41,
+      "outcome": "slow",
+      "seconds": 16.604,
+      "startSeconds": 0.434,
+      "detail": "it passed, but took 16.6 seconds"
+    },
+    {
+      "limit": 47,
+      "outcome": "slow",
+      "seconds": 9.631,
+      "startSeconds": 0.423,
+      "detail": "it passed, but took 9.6 seconds"
+    },
+    {
+      "limit": 47,
+      "outcome": "slow",
+      "seconds": 9.326,
+      "startSeconds": 0.421,
+      "detail": "it passed, but took 9.3 seconds"
+    },
+    {
+      "limit": 51,
+      "outcome": "ok",
+      "seconds": 6.688,
+      "startSeconds": 0.416,
+      "detail": ""
+    },
+    {
+      "limit": 49,
+      "outcome": "ok",
+      "seconds": 7.393,
+      "startSeconds": 0.433,
+      "detail": ""
+    },
+    {
+      "limit": 48,
+      "outcome": "ok",
+      "seconds": 8.611,
+      "startSeconds": 0.425,
+      "detail": ""
+    },
+    {
+      "limit": 48,
+      "outcome": "ok",
+      "seconds": 8.356,
+      "startSeconds": 0.427,
+      "detail": ""
+    },
+    {
+      "limit": 48,
+      "outcome": "ok",
+      "seconds": 8.09,
+      "startSeconds": 0.413,
+      "detail": ""
+    },
+    {
+      "limit": 60,
+      "outcome": "ok",
+      "seconds": 4.837,
+      "startSeconds": 0.429,
+      "detail": ""
+    }
+  ],
+  "lowest": 48,
+  "breaks": {
+    "limit": 47,
+    "outcome": "slow",
+    "seconds": 9.326,
+    "startSeconds": 0.421,
+    "detail": "it passed, but took 9.3 seconds"
+  },
+  "suggested": 60,
+  "check": {
+    "limit": 60,
+    "outcome": "ok",
+    "seconds": 4.837,
+    "startSeconds": 0.429,
+    "detail": ""
+  }
+}

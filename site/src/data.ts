@@ -20,7 +20,8 @@ export type Stop = { limit: number; outcome: Outcome; seconds: number | null; de
 export type App = Record_ & { what: string; colour: string; stops: Stop[] };
 
 const COLOUR: Record<string, string> = {
-  redis: "#1d4e89",
+  elasticsearch: "#1d4e89",
+  redis: "#8c2f5a",
   postgres: "#2f6b47",
   nginx: "#6d3b73",
   mongo: "#8a5a1c",
@@ -31,7 +32,6 @@ const COLOUR: Record<string, string> = {
   grafana: "#2c6e63",
   gitea: "#4d6b1f",
   n8n: "#5b3f8f",
-  elasticsearch: "#1f5f8b",
 };
 const ORDER = Object.keys(COLOUR);
 

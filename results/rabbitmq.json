@@ -1,0 +1,150 @@
+{
+  "app": "rabbitmq",
+  "title": "RabbitMQ",
+  "image": "rabbitmq:4.4.2-alpine@sha256:8080b109cf21c965a4bc0015e93b1b64c07f435b1586a959990f7de742934b43",
+  "digest": "sha256:8080b109cf21c965a4bc0015e93b1b64c07f435b1586a959990f7de742934b43",
+  "date": "2026-12-29T15:51:22.905Z",
+  "machine": {
+    "docker": "29.10.2",
+    "system": "Ubuntu 24.04.5 LTS",
+    "cpus": 4,
+    "arch": "x86_64",
+    "cgroup": 1,
+    "memory": 16087,
+    "swapLimit": true,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "options": {
+    "from": 1024,
+    "margin": 25,
+    "slow": 2,
+    "repeat": 3
+  },
+  "baseline": [
+    {
+      "limit": 1024,
+      "outcome": "ok",
+      "seconds": 7.57,
+      "startSeconds": 3.384,
+      "detail": ""
+    },
+    {
+      "limit": 1024,
+      "outcome": "ok",
+      "seconds": 6.5,
+      "startSeconds": 2.778,
+      "detail": ""
+    },
+    {
+      "limit": 1024,
+      "outcome": "ok",
+      "seconds": 6.571,
+      "startSeconds": 2.797,
+      "detail": ""
+    }
+  ],
+  "peak": 143,
+  "slowAfter": 15.639,
+  "tries": [
+    {
+      "limit": 6,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed part of the app, because it needed more memory"
+    },
+    {
+      "limit": 78,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 283,
+      "outcome": "ok",
+      "seconds": 6.804,
+      "startSeconds": 3.254,
+      "detail": ""
+    },
+    {
+      "limit": 149,
+      "outcome": "ok",
+      "seconds": 6.932,
+      "startSeconds": 3.342,
+      "detail": ""
+    },
+    {
+      "limit": 108,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 127,
+      "outcome": "killed",
+      "seconds": 3.497,
+      "startSeconds": 3.277,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 138,
+      "outcome": "ok",
+      "seconds": 6.867,
+      "startSeconds": 3.389,
+      "detail": ""
+    },
+    {
+      "limit": 132,
+      "outcome": "killed",
+      "seconds": 3.463,
+      "startSeconds": 3.226,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 135,
+      "outcome": "killed",
+      "seconds": 3.339,
+      "startSeconds": 3.203,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 138,
+      "outcome": "ok",
+      "seconds": 6.9,
+      "startSeconds": 3.206,
+      "detail": ""
+    },
+    {
+      "limit": 138,
+      "outcome": "ok",
+      "seconds": 6.608,
+      "startSeconds": 3.268,
+      "detail": ""
+    },
+    {
+      "limit": 173,
+      "outcome": "ok",
+      "seconds": 7.627,
+      "startSeconds": 3.248,
+      "detail": ""
+    }
+  ],
+  "lowest": 138,
+  "breaks": {
+    "limit": 135,
+    "outcome": "killed",
+    "seconds": 3.339,
+    "startSeconds": 3.203,
+    "detail": "Linux killed the app, because it needed more memory"
+  },
+  "suggested": 173,
+  "check": {
+    "limit": 173,
+    "outcome": "ok",
+    "seconds": 7.627,
+    "startSeconds": 3.248,
+    "detail": ""
+  }
+}

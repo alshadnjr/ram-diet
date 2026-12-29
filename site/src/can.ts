@@ -199,7 +199,7 @@ export class Can {
     this.flying.forEach((crumb, i) => {
       const angle = (i / CRUMBS) * Math.PI * 2 + Math.random();
       crumb.at.set(Math.cos(angle) * 0.9, top * Math.random(), Math.sin(angle) * 0.9);
-      const speed = 0.7 + Math.random() * 2;
+      const speed = 0.5 + Math.random() * 1.5;
       crumb.speed.set(Math.cos(angle) * speed, 1.5 + Math.random() * 4, Math.sin(angle) * speed);
       // With reduced motion they are simply lying there.
       if (this.calm) crumb.at.set(Math.cos(angle) * (1.2 + Math.random() * 1.2), 0.08, Math.sin(angle) * (1.2 + Math.random()));

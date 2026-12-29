@@ -54,6 +54,7 @@ function choose(next: App) {
   $("end-least").textContent = size(app.stops.at(-1)!.limit);
   $("label-app").textContent = app.image.split("@")[0]!;
   $("label-test").textContent = `Test: ${app.what}`;
+  $("fact-peak").textContent = size(app.peak);
   $("fact-breaks").textContent = app.breaks ? size(app.breaks.limit) : "Never, in this test";
   $("fact-lowest").textContent = size(app.lowest);
   $("fact-suggested").textContent = size(app.suggested);
@@ -115,7 +116,7 @@ function chart() {
       });
       dot.style.left = `${((i + 0.5) / all.length) * 100}%`;
       dot.style.top = y(t.limit);
-      if (i > all.length * 0.7) dot.classList.add("late");
+      if (i >= all.length / 2) dot.classList.add("late");
       return dot;
     }),
   );
@@ -173,8 +174,9 @@ function board(order: number) {
         row.append(
           name,
           make("td", a.what, { "data-head": "The test" }),
+          make("td", size(a.peak), { "data-head": "Seen using" }),
           make("td", a.breaks ? size(a.breaks.limit) : "Never", { "data-head": "Breaks at" }),
-          make("td", a.breaks ? words[a.breaks.outcome] : "passes at Docker's minimum, 6 MB", { "data-head": "What happens" }),
+          make("td", a.breaks ? words[a.breaks.outcome] : "passes at the minimum", { "data-head": "How" }),
           last,
         );
         // The browser moves each row to its new place by itself, where it can.
@@ -231,6 +233,10 @@ $("board-count").textContent = apps.length === 12 ? "Twelve" : String(apps.lengt
 const { machine, date } = apps[0]!;
 $("board-note").textContent =
   `Measured on ${new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}, with ${machine.cpus} processors, ${machine.system} and Docker ${machine.docker}. These numbers fit our tests, not your app. Copy the method, not the number.`;
+
+const heavy = apps.find((a) => a.app === "elasticsearch")!;
+$("es-seen").textContent = size(heavy.peak);
+$("es-needs").textContent = size(heavy.lowest);
 
 choose(app);
 board(0);

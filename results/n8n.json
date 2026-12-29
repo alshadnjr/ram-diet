@@ -1,0 +1,171 @@
+{
+  "app": "n8n",
+  "title": "n8n",
+  "image": "n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
+  "digest": "sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4",
+  "date": "2026-12-29T16:04:12.223Z",
+  "machine": {
+    "docker": "29.10.2",
+    "system": "Ubuntu 24.04.5 LTS",
+    "cpus": 4,
+    "arch": "x86_64",
+    "cgroup": 1,
+    "memory": 16087,
+    "swapLimit": true,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "options": {
+    "from": 2048,
+    "margin": 25,
+    "slow": 2,
+    "repeat": 3
+  },
+  "baseline": [
+    {
+      "limit": 2048,
+      "outcome": "ok",
+      "seconds": 4.828,
+      "startSeconds": 17.097,
+      "detail": ""
+    },
+    {
+      "limit": 2048,
+      "outcome": "ok",
+      "seconds": 4.478,
+      "startSeconds": 15.346,
+      "detail": ""
+    },
+    {
+      "limit": 2048,
+      "outcome": "ok",
+      "seconds": 4.835,
+      "startSeconds": 15.879,
+      "detail": ""
+    }
+  ],
+  "peak": 719,
+  "slowAfter": 10.171,
+  "tries": [
+    {
+      "limit": 6,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 111,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 477,
+      "outcome": "crashed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "the app stopped with code 134\n[7:0x7fd1f7b9a000]    12179 ms: Incremental Mark-Compact (reduce) 250.6 (257.2) -> 250.0 (256.4) MB, pooled: 0.0 MB, 114.89 / 0.00 ms (+ 0.1 ms in 12 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 119 ms) (average mu = \nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+    },
+    {
+      "limit": 477,
+      "outcome": "crashed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "the app stopped with code 134\n[7:0x7fd5e329a000]    12373 ms: Mark-Compact 249.9 (257.2) -> 249.5 (256.5) MB, pooled: 1.5 MB, 244.59 / 0.00 ms (average mu = 0.169, current mu = 0.010) allocation failure; scavenge might not succeed\n[7:0x7fd5e329a000]    12516 ms: Incremental Mark-Compact (reduce) 251.6 (258.2) -> 250.9 (257.5) MB, pooled: 0.0 MB, 134.86 / 0.00 ms (+ 0.0 ms in 0 steps since start of marking, biggest step 0.0 ms, walltime since start of marking 136 ms) (average mu = 0\nFATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+    },
+    {
+      "limit": 988,
+      "outcome": "ok",
+      "seconds": 5.598,
+      "startSeconds": 16.415,
+      "detail": ""
+    },
+    {
+      "limit": 686,
+      "outcome": "ok",
+      "seconds": 5.679,
+      "startSeconds": 17.695,
+      "detail": ""
+    },
+    {
+      "limit": 572,
+      "outcome": "crashed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "the app stopped with code 134\n[7:0x7fa9f6f46000]    12621 ms: Mark-Compact 277.0 (287.7) -> 277.0 (286.7) MB, pooled: 2.2 MB, 253.78 / 0.00 ms (average mu = 0.071, current mu = 0.000) allocation failure; GC in old space requested\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+    },
+    {
+      "limit": 572,
+      "outcome": "crashed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "the app stopped with code 134\n[7:0x7f90ec962000]    11874 ms: Mark-Compact 279.3 (289.1) -> 278.5 (290.1) MB, pooled: 0.0 MB, 144.05 / 0.00 ms (average mu = 0.106, current mu = 0.032) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+    },
+    {
+      "limit": 626,
+      "outcome": "ok",
+      "seconds": 6.285,
+      "startSeconds": 18.367,
+      "detail": ""
+    },
+    {
+      "limit": 598,
+      "outcome": "crashed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "the app stopped with code 134\n[8:0x7f890d476000]    11769 ms: Mark-Compact 292.0 (301.3) -> 290.6 (301.7) MB, pooled: 1.0 MB, 135.67 / 0.00 ms (average mu = 0.147, current mu = 0.077) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+    },
+    {
+      "limit": 598,
+      "outcome": "crashed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "the app stopped with code 134\n[7:0x7f7029e0e000]    11139 ms: Mark-Compact 292.9 (301.5) -> 288.8 (301.2) MB, pooled: 0.0 MB, 121.44 / 0.00 ms (average mu = 0.206, current mu = 0.128) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+    },
+    {
+      "limit": 612,
+      "outcome": "ok",
+      "seconds": 6.141,
+      "startSeconds": 17.734,
+      "detail": ""
+    },
+    {
+      "limit": 612,
+      "outcome": "ok",
+      "seconds": 5.811,
+      "startSeconds": 18.556,
+      "detail": ""
+    },
+    {
+      "limit": 612,
+      "outcome": "ok",
+      "seconds": 5.695,
+      "startSeconds": 17.334,
+      "detail": ""
+    },
+    {
+      "limit": 765,
+      "outcome": "ok",
+      "seconds": 4.763,
+      "startSeconds": 15.106,
+      "detail": ""
+    }
+  ],
+  "lowest": 612,
+  "breaks": {
+    "limit": 598,
+    "outcome": "crashed",
+    "seconds": null,
+    "startSeconds": null,
+    "detail": "the app stopped with code 134\n[7:0x7f7029e0e000]    11139 ms: Mark-Compact 292.9 (301.5) -> 288.8 (301.2) MB, pooled: 0.0 MB, 121.44 / 0.00 ms (average mu = 0.206, current mu = 0.128) allocation failure; scavenge might not succeed\n\nFATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory\n----- Native stack trace -----"
+  },
+  "suggested": 765,
+  "check": {
+    "limit": 765,
+    "outcome": "ok",
+    "seconds": 4.763,
+    "startSeconds": 15.106,
+    "detail": ""
+  }
+}

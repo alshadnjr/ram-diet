@@ -3,7 +3,7 @@
   "title": "MariaDB",
   "image": "mariadb:11.8.10@sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
   "digest": "sha256:2b25eed044d8a905fc485627cd479a424b44561ae5f5a39b63cc3e89edbb20d8",
-  "date": "2026-12-29T15:31:13.234Z",
+  "date": "2026-12-29T15:48:50.694Z",
   "machine": {
     "docker": "29.10.2",
     "system": "Ubuntu 24.04.5 LTS",
@@ -24,27 +24,27 @@
     {
       "limit": 1024,
       "outcome": "ok",
-      "seconds": 1.313,
-      "startSeconds": 5.227,
+      "seconds": 1.536,
+      "startSeconds": 3.593,
       "detail": ""
     },
     {
       "limit": 1024,
       "outcome": "ok",
-      "seconds": 1.338,
-      "startSeconds": 3.485,
+      "seconds": 1.578,
+      "startSeconds": 4.511,
       "detail": ""
     },
     {
       "limit": 1024,
       "outcome": "ok",
-      "seconds": 1.438,
-      "startSeconds": 5.374,
+      "seconds": 1.986,
+      "startSeconds": 8.19,
       "detail": ""
     }
   ],
-  "peak": 143,
-  "slowAfter": 3.375,
+  "peak": 133,
+  "slowAfter": 4.473,
   "tries": [
     {
       "limit": 6,
@@ -63,15 +63,15 @@
     {
       "limit": 283,
       "outcome": "ok",
-      "seconds": 1.324,
-      "startSeconds": 5.734,
+      "seconds": 1.82,
+      "startSeconds": 5.478,
       "detail": ""
     },
     {
       "limit": 149,
       "outcome": "ok",
-      "seconds": 1.307,
-      "startSeconds": 4.566,
+      "seconds": 1.504,
+      "startSeconds": 7.01,
       "detail": ""
     },
     {
@@ -84,15 +84,15 @@
     {
       "limit": 127,
       "outcome": "ok",
-      "seconds": 1.398,
-      "startSeconds": 4.541,
+      "seconds": 1.667,
+      "startSeconds": 4.583,
       "detail": ""
     },
     {
       "limit": 117,
       "outcome": "ok",
-      "seconds": 1.562,
-      "startSeconds": 6.005,
+      "seconds": 1.785,
+      "startSeconds": 3.813,
       "detail": ""
     },
     {
@@ -100,34 +100,34 @@
       "outcome": "killed",
       "seconds": null,
       "startSeconds": null,
-      "detail": "Linux killed the app, because it needed more memory"
+      "detail": "Linux killed part of the app, because it needed more memory"
     },
     {
       "limit": 114,
       "outcome": "killed",
       "seconds": null,
       "startSeconds": null,
-      "detail": "Linux killed part of the app, because it needed more memory"
+      "detail": "Linux killed the app, because it needed more memory"
     },
     {
       "limit": 117,
       "outcome": "ok",
-      "seconds": 1.415,
-      "startSeconds": 4.772,
+      "seconds": 1.874,
+      "startSeconds": 4.31,
       "detail": ""
     },
     {
       "limit": 117,
       "outcome": "ok",
-      "seconds": 1.575,
-      "startSeconds": 4.742,
+      "seconds": 1.826,
+      "startSeconds": 5.554,
       "detail": ""
     },
     {
       "limit": 147,
       "outcome": "ok",
-      "seconds": 1.356,
-      "startSeconds": 5.287,
+      "seconds": 1.958,
+      "startSeconds": 6.935,
       "detail": ""
     }
   ],
@@ -137,14 +137,14 @@
     "outcome": "killed",
     "seconds": null,
     "startSeconds": null,
-    "detail": "Linux killed part of the app, because it needed more memory"
+    "detail": "Linux killed the app, because it needed more memory"
   },
   "suggested": 147,
   "check": {
     "limit": 147,
     "outcome": "ok",
-    "seconds": 1.356,
-    "startSeconds": 5.287,
+    "seconds": 1.958,
+    "startSeconds": 6.935,
     "detail": ""
   }
 }

@@ -9,7 +9,7 @@
   --paper: #ffffff;
   --print: #0c0c0c;
   --tomato: #f2553d;
-  --bad: #b32a12;
+  --bad: #962009;
   --tin: #1d4e89;
   --slab: #0b1a22;
   --slab-ink: #eaf3f7;
@@ -509,6 +509,7 @@ dt {
 }
 dd {
   text-align: right;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 dl .big {
@@ -526,6 +527,7 @@ dl .big :is(dt, dd) {
 
 /* How it works */
 .how {
+  overflow-x: clip;
   height: 330vh;
   background: var(--shelf);
 }
@@ -624,7 +626,7 @@ dl .big :is(dt, dd) {
 .dot::after {
   content: attr(data-tip);
   position: absolute;
-  left: 50%;
+  left: 0;
   bottom: calc(100% + 0.5rem);
   padding: 0.35rem 0.6rem;
   background: var(--paper);
@@ -836,7 +838,7 @@ footer {
 }
 .huge {
   font-weight: 900;
-  font-size: 21.5vw;
+  font-size: 20.6vw;
   line-height: 0.8;
   letter-spacing: -0.06em;
   white-space: nowrap;
@@ -952,8 +954,16 @@ dialog li[aria-selected="true"] {
     grid-template-rows: auto auto 1fr;
     grid-template-areas: "words tin" "controls tin" "controls label";
   }
+  /* The press comes out of a bar, so it never covers words. */
   .tin-stage {
     min-height: 25rem;
+    border-top: 7px solid;
+  }
+  #can {
+    clip-path: inset(var(--roof, 0) 0 0);
+  }
+  .short-answer {
+    display: block;
   }
   .bar nav {
     display: none;
@@ -973,23 +983,15 @@ dialog li[aria-selected="true"] {
     padding-top: 4.5rem;
     row-gap: 1rem;
   }
-  .short-answer {
-    display: block;
-  }
   h1 {
     font-size: clamp(2.7rem, 13.5vw, 5rem);
   }
   .words .lead {
     margin-top: 0.9rem;
   }
-  /* The press comes out of a bar under the words, so it never covers them. */
   .tin-stage {
     min-height: 0;
     height: min(38svh, 21rem);
-    border-top: 7px solid;
-  }
-  #can {
-    clip-path: inset(var(--roof, 0) 0 0);
   }
   .how {
     height: 380vh;

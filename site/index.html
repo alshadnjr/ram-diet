@@ -67,6 +67,7 @@
           </div>
           <dl>
             <div><dt>Test time</dt><dd id="fact-time"></dd></div>
+            <div><dt>Seen using with plenty</dt><dd id="fact-peak"></dd></div>
             <div><dt>Breaks at</dt><dd id="fact-breaks"></dd></div>
             <div><dt>Lowest that passed 3 of 3</dt><dd id="fact-lowest"></dd></div>
             <div class="big"><dt>Suggested limit</dt><dd id="fact-suggested"></dd></div>
@@ -97,12 +98,12 @@
       <section class="board" id="board" aria-labelledby="board-title">
         <div class="wrap">
           <h2 id="board-title"><span id="board-count">Twelve</span> popular apps, squeezed.</h2>
-          <p class="lead">Measured with RAM Diet, each with its own test. Press an app to squeeze it yourself.</p>
+          <p class="lead">Watching an app doesn't tell you what it needs. With plenty of memory, Elasticsearch was seen using <b id="es-seen"></b>. Squeezed, it passed the same test with <b id="es-needs"></b>. Press an app to squeeze it yourself.</p>
           <div class="chips" id="sort" role="group" aria-label="Order"></div>
           <div class="boards">
             <table>
               <caption class="hidden">How much memory each app needed in our test</caption>
-              <thead><tr><th scope="col">App</th><th scope="col">The test</th><th scope="col">Breaks at</th><th scope="col">What happens</th><th scope="col">Suggested</th></tr></thead>
+              <thead><tr><th scope="col">App</th><th scope="col">The test</th><th scope="col">Seen using</th><th scope="col">Breaks at</th><th scope="col">How</th><th scope="col">Suggested</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
@@ -113,7 +114,7 @@
       <section class="yours" id="yours" aria-labelledby="yours-title">
         <div class="wrap">
           <h2 id="yours-title">Now your app.</h2>
-          <p class="lead">Fill in three things and copy the command. You need Docker and Node 20 or newer.</p>
+          <p class="lead">Fill in three things and copy the command. You need Docker and Node 22 or newer.</p>
           <form id="build" autocomplete="off">
             <div class="field"><label for="run">How do you start it?</label><p id="run-help">What you write after <code>docker run</code>.</p><input id="run" type="text" spellcheck="false" aria-describedby="run-help" value="-p 3000:3000 my-app" /></div>
             <div class="field"><label for="test">How do you test it?</label><p id="test-help">Any command that fails when the app is broken. Leave it empty if the container is a job that ends by itself.</p><input id="test" type="text" spellcheck="false" aria-describedby="test-help" value="npm run test:api" /></div>

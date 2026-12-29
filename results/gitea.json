@@ -1,0 +1,178 @@
+{
+  "app": "gitea",
+  "title": "Gitea",
+  "image": "gitea/gitea:29.0.0@sha256:33bc0c980fc8e4b4760f14b4c0beeed6c0539127f8c14d7b1a474091b54b2605",
+  "digest": "sha256:33bc0c980fc8e4b4760f14b4c0beeed6c0539127f8c14d7b1a474091b54b2605",
+  "date": "2026-12-29T15:59:05.489Z",
+  "machine": {
+    "docker": "29.10.2",
+    "system": "Ubuntu 24.04.5 LTS",
+    "cpus": 4,
+    "arch": "x86_64",
+    "cgroup": 1,
+    "memory": 16087,
+    "swapLimit": true,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "options": {
+    "from": 1024,
+    "margin": 25,
+    "slow": 2,
+    "repeat": 3
+  },
+  "baseline": [
+    {
+      "limit": 1024,
+      "outcome": "ok",
+      "seconds": 4.239,
+      "startSeconds": 1.583,
+      "detail": ""
+    },
+    {
+      "limit": 1024,
+      "outcome": "ok",
+      "seconds": 4.361,
+      "startSeconds": 1.581,
+      "detail": ""
+    },
+    {
+      "limit": 1024,
+      "outcome": "ok",
+      "seconds": 4.609,
+      "startSeconds": 1.569,
+      "detail": ""
+    }
+  ],
+  "peak": 251,
+  "slowAfter": 9.717,
+  "tries": [
+    {
+      "limit": 6,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed part of the app, because it needed more memory"
+    },
+    {
+      "limit": 78,
+      "outcome": "unready",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "it wasn't ready after 13 seconds\n2026/12/29 15:56:01 modules/storage/storage.go:278:initActions() [I] Initialising ActionsArtifacts storage with type: local\n2026/12/29 15:56:01 modules/storage/local.go:49:NewLocalStorage() [I] Creating new Local Storage at /data/gitea/actions_artifacts\n2026/12/29 15:56:01 routers/common/db.go:22:InitDBEngine() [I] Beginning ORM engine initialization.\n2026/12/29 15:56:01 routers/common/db.go:29:InitDBEngine() [I] ORM engine initialization attempt #1/10...\n2026/12/29 15:56:01 cmd/web.go:207:serveInstalled() [I] PING DATABASE sqlite3"
+    },
+    {
+      "limit": 78,
+      "outcome": "killed",
+      "seconds": null,
+      "startSeconds": null,
+      "detail": "Linux killed the app, because it needed more memory"
+    },
+    {
+      "limit": 283,
+      "outcome": "ok",
+      "seconds": 4.235,
+      "startSeconds": 1.567,
+      "detail": ""
+    },
+    {
+      "limit": 149,
+      "outcome": "slow",
+      "seconds": 24.447,
+      "startSeconds": 1.799,
+      "detail": "the test was still running when time ran out"
+    },
+    {
+      "limit": 149,
+      "outcome": "slow",
+      "seconds": 24.443,
+      "startSeconds": 1.815,
+      "detail": "the test was still running when time ran out"
+    },
+    {
+      "limit": 205,
+      "outcome": "ok",
+      "seconds": 4.786,
+      "startSeconds": 1.648,
+      "detail": ""
+    },
+    {
+      "limit": 175,
+      "outcome": "ok",
+      "seconds": 5.231,
+      "startSeconds": 1.85,
+      "detail": ""
+    },
+    {
+      "limit": 161,
+      "outcome": "slow",
+      "seconds": 11.592,
+      "startSeconds": 2.299,
+      "detail": "it passed, but took 11.6 seconds"
+    },
+    {
+      "limit": 161,
+      "outcome": "slow",
+      "seconds": 14.171,
+      "startSeconds": 1.621,
+      "detail": "it passed, but took 14.2 seconds"
+    },
+    {
+      "limit": 168,
+      "outcome": "ok",
+      "seconds": 5.245,
+      "startSeconds": 2.788,
+      "detail": ""
+    },
+    {
+      "limit": 164,
+      "outcome": "slow",
+      "seconds": 11.596,
+      "startSeconds": 1.877,
+      "detail": "it passed, but took 11.6 seconds"
+    },
+    {
+      "limit": 164,
+      "outcome": "slow",
+      "seconds": 12.636,
+      "startSeconds": 1.834,
+      "detail": "it passed, but took 12.6 seconds"
+    },
+    {
+      "limit": 168,
+      "outcome": "ok",
+      "seconds": 5.201,
+      "startSeconds": 1.583,
+      "detail": ""
+    },
+    {
+      "limit": 168,
+      "outcome": "ok",
+      "seconds": 4.987,
+      "startSeconds": 2.043,
+      "detail": ""
+    },
+    {
+      "limit": 210,
+      "outcome": "ok",
+      "seconds": 4.639,
+      "startSeconds": 1.581,
+      "detail": ""
+    }
+  ],
+  "lowest": 168,
+  "breaks": {
+    "limit": 164,
+    "outcome": "slow",
+    "seconds": 12.636,
+    "startSeconds": 1.834,
+    "detail": "it passed, but took 12.6 seconds"
+  },
+  "suggested": 210,
+  "check": {
+    "limit": 210,
+    "outcome": "ok",
+    "seconds": 4.639,
+    "startSeconds": 1.581,
+    "detail": ""
+  }
+}

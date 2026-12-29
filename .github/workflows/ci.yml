@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Actions are pinned to an exact commit, because a version tag can be moved to other code.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tool:
+    name: Tool (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  docker:
+    name: Tool with real containers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm run test:docker
+      - name: The packed command installs, and measures Redis
+        run: |
+          npm pack
+          mkdir ../try && cd ../try && npm init -y > /dev/null
+          npm install ../ram-diet/ram-diet-*.tgz
+          npx ram-diet --app redis --json redis.json
+          node -e 'const r = require("./redis.json"); if (r.lowest < 12 || r.lowest > 35) throw new Error(`Redis needed ${r.lowest} MB here`)'
+
+  website:
+    name: Website (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, phone, firefox, webkit, iphone]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run site:build
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npx playwright test --project ${{ matrix.browser }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main' && matrix.browser == 'chromium'
+        with:
+          path: dist/site
+
+  publish:
+    name: Publish the website
+    needs: [tool, docker, website]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: The public page and its files load
+        env:
+          PAGE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "$PAGE" -o page.html
+          grep -q "<title>RAM Diet" page.html
+          for file in $(grep -oE '(src|href)="\./[^"#]+"' page.html | sed -E 's/.*"\.\/(.*)"/\1/') social.png; do
+            curl -fsS --retry 3 --retry-all-errors -o /dev/null -w "%{http_code} $file\n" "$PAGE$file"
+          done

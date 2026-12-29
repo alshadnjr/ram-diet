@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { label, size } from "../src/label.js";
+import { label, size, words } from "../src/label.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 /** @param {string[]} args @param {Record<string, string>} [env] */
@@ -75,5 +75,15 @@ test("every ready-made app has a recorded result that adds up", () => {
     assert.ok(!result.breaks || result.breaks.limit < result.lowest);
     assert.equal(result.suggested, Math.ceil(result.lowest * 1.25));
     assert.equal(result.check.outcome, "ok");
+  }
+});
+
+test("the README shows the recorded numbers", () => {
+  const readme = readFileSync(`${root}README.md`, "utf8");
+  for (const file of readdirSync(`${root}results`)) {
+    const { title, app, peak, breaks, lowest, suggested } = JSON.parse(readFileSync(`${root}results/${file}`, "utf8"));
+    const row = readme.split("\n").find((line) => line.startsWith(`| **${title}** |`)) ?? "";
+    for (const part of [size(peak), `${size(breaks.limit)}, ${words[/** @type {import("../src/search.js").Outcome} */ (breaks.outcome)]}`, size(lowest), `**${size(suggested)}**`, `--app ${app}`])
+      assert.ok(row.includes(part), `${title}: ${part} is not in its row`);
   }
 });
